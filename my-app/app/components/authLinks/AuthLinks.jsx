@@ -3,19 +3,15 @@
 import React, { useState } from "react";
 import styles from "./authLinks.module.css";
 import Link from "next/link";
-import { signOut, useSession } from "next-auth/react";
+import { signOut, signIn, useSession } from "next-auth/react";
 
 const AuthLinks = () => {
   const [open, setOpen] = useState(false);
 
-  //   const { data:status } = useSession();
-  const {status} = useSession();
-<<<<<<< HEAD
-  console.log(`show status ---- ${status}`);  
-=======
-  console.log(`show status ---- ${status}`);
-  
->>>>>>> origin
+  const { data: session, status } = useSession();
+
+  console.log(`show status ---- ${status}`, session);
+
   return (
     <>
       {status === "unauthenticated" ? (
@@ -41,13 +37,13 @@ const AuthLinks = () => {
           <Link href="/">Pagina Inicial</Link>
           <Link href="/">Contacto</Link>
           <Link href="/">Acerca</Link>
-          {status === "notauthenticated" ? (
+          {status === "unauthenticated" ? (
             <Link href="/login">Login</Link>
           ) : (
             <>
               <Link href="/write">Write</Link>
 
-              <span className={styles.link}>Logout</span>
+              <span className={styles.link} onClick={signOut}>Logout</span>
             </>
           )}
         </div>
